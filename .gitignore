@@ -6,5 +6,6 @@ __pycache__/
 # 本の本文・生成物（著作権保護のため除外）
 *.txt
 bookclub_hoshi*.md
+bookclub_wrapup*.md
 bookclub_full_state*.jsonl
 hoshi_chapters.jsonl
