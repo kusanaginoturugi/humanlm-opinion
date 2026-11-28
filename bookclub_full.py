@@ -27,13 +27,13 @@ OVERLAP_THRESHOLD = 12
 MAX_RETRIES = 2
 
 SCORE_SCALE = (
-    "採点基準（1〜5の整数）: "
+    "採点基準（1〜5の整数・厳しめ基準）: "
     "1＝ここで本を閉じたい / "
-    "2＝惰性で読む / "
-    "3＝普通 / "
-    "4＝続きが気になる / "
-    "5＝今すぐ次の章を読みたい。"
-    "前の章と比べて、良ければ上げ、退屈なら遠慮なく下げる。5 は本当に次をすぐ読みたい章だけにする。"
+    "2＝退屈・引っかかる・惰性で読む / "
+    "3＝標準（普通に面白い・まずまず。迷ったら3） / "
+    "4＝特に良かった・先がかなり気になる / "
+    "5＝全26章の中でもトップ3に入る衝撃の神回（めったに出さない）。"
+    "必ず良かった点と物足りなかった点の両方を考え、前の章と比べて良ければ上げ、退屈なら遠慮なく下げる。"
 )
 
 
@@ -412,57 +412,72 @@ def silent_pre_score(
     excerpt_text: str,
     hist_block: str,
     prev_score_note: str,
-    temperature: float = 0.6,
+    temperature: float = 0.65,
 ) -> tuple[str, int]:
-    """他人の発言を見ずに、黙って点数と一言だけを書く（発言順決定用）。"""
+    """他人の発言を見ずに、思考ありで良かった点・物足りなかった点を吟味して1次採点する（発言順決定用）。"""
     messages = [
         {
             "role": "system",
             "content": (
                 f"You are {persona.name}. {persona.profile}\n\n"
-                "Respond in Japanese ONLY in exactly two lines:\n"
-                "REASON: <この章への直感的な一言（15〜35字の日本語）>\n"
-                "SCORE: N（N は 1〜5 の整数1文字のみ）"
+                "Think briefly about both what worked and what felt weak/boring in this chapter, "
+                "then output in Japanese ONLY in this format:\n"
+                "<response>\n"
+                "REASON: <この章への率直な一言（15〜35字の日本語）>\n"
+                "SCORE: N（N は 1〜5 の整数1文字のみ）\n"
+                "</response>"
             ),
         },
         {
             "role": "user",
             "content": (
                 f"{hist_block}"
-                f"『星を継ぐもの』の「{ch_label}」を読み終えた直後の、あなたの率直な第一印象（点数と一言）を黙ってメモしてください。\n\n"
+                f"『星を継ぐもの』の「{ch_label}」を読み終えた直後の第一印象を黙って採点してください。\n\n"
                 f"【{ch_label}のあらすじ】\n{summary}\n\n"
                 f"【{ch_label}の抜粋】\n{excerpt_text}\n\n"
                 f"{SCORE_SCALE}\n"
                 f"{persona.scoring_guide}\n"
                 f"{prev_score_note}"
-                "以下の2行だけで答えてください：\n"
+                "良かった点と、引っかかった点・物足りなかった点の両方を考えてからシビアに採点してください。"
+                "普通に面白いだけなら3、めったに出さない神回だけ5にしてください。\n"
+                "出力形式:\n"
                 "REASON: <一言の理由（日本語）>\n"
                 "SCORE: N（N は 1〜5 の整数）"
             ),
         },
     ]
-    prompt_text = tokenizer.apply_chat_template(
-        messages,
-        tokenize=False,
-        add_generation_prompt=True,
-        enable_thinking=False,
-    )
-    model_inputs = tokenizer([prompt_text], return_tensors="pt").to(model.device)
-    with torch.no_grad():
-        generated_ids = model.generate(
-            **model_inputs,
-            max_new_tokens=96,
-            do_sample=True,
-            temperature=temperature,
-            top_p=0.9,
+
+    def _run(enable_thinking: bool, max_tokens: int) -> tuple[str, bool]:
+        prompt_text = tokenizer.apply_chat_template(
+            messages,
+            tokenize=False,
+            add_generation_prompt=True,
+            enable_thinking=enable_thinking,
         )
-    output_ids = generated_ids[0][len(model_inputs.input_ids[0]) :]
-    raw = tokenizer.decode(output_ids, skip_special_tokens=True)
-    comment, reason, score = parse_chapter_reply(raw)
+        model_inputs = tokenizer([prompt_text], return_tensors="pt").to(model.device)
+        with torch.no_grad():
+            generated_ids = model.generate(
+                **model_inputs,
+                max_new_tokens=max_tokens,
+                do_sample=True,
+                temperature=temperature,
+                top_p=0.9,
+                stop_strings=["</response>"],
+                tokenizer=tokenizer,
+            )
+        output_ids = generated_ids[0][len(model_inputs.input_ids[0]) :]
+        raw = tokenizer.decode(output_ids, skip_special_tokens=True)
+        return strip_think(raw)
+
+    cleaned, leaked = _run(enable_thinking=True, max_tokens=512)
+    if leaked or not cleaned:
+        cleaned, _ = _run(enable_thinking=False, max_tokens=96)
+
+    comment, reason, score = parse_chapter_reply(cleaned)
     if not reason:
         reason = make_summary_line("", comment, limit=35)
     if score is None:
-        m = re.search(r"([1-5])", raw.translate(str.maketrans("１２３４５", "12345")))
+        m = re.search(r"([1-5])", cleaned.translate(str.maketrans("１２３４５", "12345")))
         score = int(m.group(1)) if m else 3
     return reason, score
 
@@ -675,7 +690,7 @@ def render_markdown(
 ) -> str:
     st = count_stats(chapters_done)
     md: list[str] = [
-        "# 架空の読者会あとの飲み会（全章版・v5）：『星を継ぐもの』（J・P・ホーガン）",
+        "# 架空の読者会あとの飲み会（全章版・v6）：『星を継ぐもの』（J・P・ホーガン）",
         "",
         f"- **使用モデル**: `{MODEL_ID}`（4-bit NF4 / `transformers` + `bitsandbytes`）",
         f"- **収録章数**: {len(chapters_done)} / {total_chapters} 章",
@@ -907,8 +922,8 @@ def main() -> None:
 
             own_pre_note = (
                 f"【あなた自身の最初の直感メモ（他の人には見せていない）】\n"
-                f"点数: {pre_scores[p.id]}/5 / 一言: 「{pre_reasons[p.id]}」\n"
-                "※他の人の話を聞いて気持ちが変わったら、本番のスコアは変えても構いません。\n\n"
+                f"「{pre_reasons[p.id]}」\n"
+                "※このメモにとらわれず、他の人の話を聞いて改めてシビアに1〜5を付け直してください（普通に面白いだけなら3、神回だけ5）。\n\n"
             )
 
             banter_block = ""
