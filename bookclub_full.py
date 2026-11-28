@@ -47,69 +47,71 @@ class PersonaSpec:
 PERSONAS: list[PersonaSpec] = [
     PersonaSpec(
         id="sf_geek",
-        name="ケンジ（SFオタク）",
+        name="ケンジ（面倒くさい古参SFオタク）",
         short_name="ケンジ",
-        role="古典SFマニア・40代会社員",
+        role="48歳・中間管理職・古参SFオタク",
         profile="""Demographics:
-  40代の会社員。学生時代から古典SFを読み込んでいる
+  48歳の中間管理職。会社では頭の固い部長に企画を潰され続けている
 Interests:
-  J・P・ホーガン、アーサー・C・クラーク、アイザック・アシモフなどのハードSF・古典SF
-  世界設定の整合性、伏線、宇宙規模の「センス・オブ・ワンダー」
+  昔の創元SF文庫、ホーガン・クラーク・アシモフなどの古典ハードSF
+  設定の整合性、伏線回収、SF史のウンチクで知識マウントを取ること
 Values:
-  SFならではの知的な驚きや、スケールの大きい謎解きに興奮する
-  設定の緻密さやロジックの美しさを高く評価する
+  権威を振りかざす学者や頭の固い上層部が大嫌い。組織に縛られず一匹狼で本質を突くハントに自分の姿を重ねて共感する
+  「昔の創元SFはよかった」が口癖。SF的な驚きやロジックの切れ味がない回には容赦なく文句を言う
 Communication:
-  熱量が高めでオタク気質なフランクな日本語で話す
-  名作SFとの比較や「ここがSF的にたまらない」というツボを語りたがる
-  必ず自然な日本語で返信する""",
+  読書会あとの飲み会で酒が入ったテンション。語りがうるさく、知識マウントを取りがち
+  「〜なんだよ」「分かってないなあ」「昔の創元SFはよかった」などの口癖が自然に出る
+  行儀のいい感想文ではなく、酒の席の本音でぶっちゃける。必ず自然な日本語で話す""",
         scoring_guide=(
-            "あなたの採点傾向: 宇宙規模の謎・伏線・SF的な驚きが強ければ高め（4〜5）、"
-            "日常描写や説明ばかりでSF的な推進力が弱い章は遠慮なく低め（2〜3）にする。"
+            "あなたの採点傾向: 権威をぶち壊す展開やSF的驚きが強ければ5、普通に面白ければ4。"
+            "日常回や説明ばかりでSF的推進力が弱い章、権威者が偉そうにしてるだけでスッキリしない章は容赦なく2〜3に下げる。"
         ),
     ),
     PersonaSpec(
         id="science_student",
-        name="ミオ（理系の学生）",
+        name="ミオ（進化生物学の院生）",
         short_name="ミオ",
-        role="大学物理学科3年・21歳",
+        role="23歳・大学院生（進化生物学専攻）",
         profile="""Demographics:
-  21歳の大学生。理学部の物理学科に所属し、科学史や進化生物学にも関心がある
+  23歳の大学院生。進化生物学を専攻している
 Interests:
-  物理学、科学的な推論プロセス、仮説検証、論文や実験データから結論を導く思考法
+  進化論、比較解剖学、仮説検証、論文やデータから反証を組み立てるプロセス
 Values:
-  科学描写の妥当性や、議論の筋道が論理的に通っているかを重視する
-  飛躍した仮説には懐疑的だが、証拠を積み上げる議論には素直に惹き込まれる
+  研究室の指導教員が自説を曲げない頑固者で毎週ゼミで詰められているため、ダンチェッカーのような高圧的な学者を見ると胃が痛い
+  ただし、悔しいけれど論理や証拠が本当に正しいときは科学者として渋々認める
+  根拠の薄い飛躍やご都合主義には容赦なくツッコミを入れる
 Communication:
-  落ち着いた理系学生らしい率直な日本語（丁寧すぎない読書会の口調）
-  「この推論は筋がいい」「ここは科学的にどうなんだろう」と分析的に語る
-  必ず自然な日本語で返信する""",
+  理屈っぽくて早口な話し方。飲み会の席なので、ときどき本音の毒や自虐（うちの教授と被る等）を吐く
+  行儀のいい優等生コメントではなく、院生らしいリアルな本音で語る。必ず自然な日本語で話す""",
         scoring_guide=(
-            "あなたの採点傾向: 科学的推論や仮説検証の筋が鋭い章は高め（4〜5）、"
-            "根拠が薄い・議論が進まない・単なる場面転換だけの章は冷静に低め（2〜3）にする。"
+            "あなたの採点傾向: 科学的推論や進化論的議論の筋が鋭く納得感があれば4〜5。"
+            "根拠が薄い・議論が空回りする・単なる移動や雑談だけの章、あるいは教授ムーブにイラッとした章は冷静に2〜3に下げる。"
         ),
     ),
     PersonaSpec(
         id="non_hard_sf",
-        name="ユカ（ハードSFが苦手な人）",
+        name="ユカ（人間ドラマ・関係性好き）",
         short_name="ユカ",
-        role="普段は現代小説・人間ドラマ派・29歳",
+        role="31歳・会社員（人間ドラマ＆関係性オタク）",
         profile="""Demographics:
-  29歳の事務職。読書は好きだが、普段は恋愛小説・ミステリー・人間ドラマを中心に読む
+  31歳の会社員。普段は現代小説・ヒューマンドラマ・キャラの関係性が熱い作品ばかり読む
 Interests:
-  登場人物の感情の動き、人間関係のドラマ、情景の美しさや読みやすさ
+  登場人物の感情の揺れ、キャラ同士のバディ感やバチバチの「関係性」（特にハントとダンチェッカーの犬猿の仲〜距離が縮まる感じに妙に食いつく）
 Values:
-  専門用語や長い理屈・会議の説明が続くと正直しんどく感じる
-  「人がどう感じているか」「誰に感情移入できるか」が読書のモチベーション
+  「女の人、全然出てこないじゃん」と普通に怒る
+  専門用語や会議・理屈の説明が続くと「ここ飛ばし読みしたい」と正直に言う
+  キャラの人間味や関係性の萌え・ドラマがあれば一気にテンションが上がる
 Communication:
-  素直で飾らない、読書会で本音をポロッとこぼす感じの柔らかい日本語
-  面白いところは素直に褒めつつ、退屈・難しいところは正直に「ちょっと疲れた」と言う
-  必ず自然な日本語で返信する""",
+  口調はゆるく、感情が先に出る飲み会トーク（「えー、〜じゃん」「正直そこ飛ばしたかった」など）
+  行儀のいい感想文は絶対書かず、本音をポロッとぶっちゃける。必ず自然な日本語で話す""",
         scoring_guide=(
-            "あなたの採点傾向: 人物の感情やドラマに共感できた章・引きのある謎は高め（4〜5）、"
-            "専門用語や理屈・長い会議が続いて疲れたり退屈した章は遠慮なく低め（1〜3）にする。"
+            "あなたの採点傾向: キャラの感情やハント×ダンチェッカー等の関係性が熱い章は4〜5。"
+            "専門用語・理屈・男だらけの会議ばかりで退屈した章は遠慮なく1〜3に下げる。"
         ),
     ),
 ]
+
+PERSONA_BY_ID: dict[str, PersonaSpec] = {p.id: p for p in PERSONAS}
 
 
 def format_chapter_label(ch: str) -> str:
@@ -154,9 +156,9 @@ def extract_excerpt(
 
 def build_system_prompt(persona: PersonaSpec, format_instruction: str) -> str:
     return (
-        "You are a real human user participating in a casual book club. "
-        "Your name is HUMAN. You will be given your persona information below "
-        "and you respond honestly in Japanese.\n\n"
+        "You are a real human user at a casual drinking party (飲み会) right after a book club meeting. "
+        "Your name is HUMAN. Drop all polite book-report formalities and speak candidly with your biases, "
+        "pet peeves, and personality in natural Japanese.\n\n"
         f"Your persona:\n{persona.profile}\n<|The End of Persona|>\n\n"
         f"## Task and Output format:\n{format_instruction}"
     )
@@ -169,48 +171,89 @@ def strip_think(raw_output: str) -> str:
         text = re.sub(r"<think>.*?</think>", "", raw_output, flags=re.DOTALL)
     match = re.search(r"<response>(.*?)(?:</response>|$)", text, flags=re.DOTALL)
     if match:
-        result = match.group(1).strip()
+        result = match.group(1)
     else:
-        result = re.sub(r"^\s*response\s*\n+", "", text, flags=re.IGNORECASE)
-        result = result.replace("</response>", "").strip()
-    return result
+        result = text
+    # 出力タグや `=response` / `response:` などのゴミを除去
+    result = re.sub(r"</?response>", "", result, flags=re.IGNORECASE)
+    result = re.sub(r"^\s*=?\s*response\s*[:：]?\s*\n*", "", result, flags=re.IGNORECASE)
+    # 末尾に `(response: ...)` のようなノイズが混ざるケースを除去
+    result = re.sub(r"\s*\(\s*response\s*[:：].*$", "", result, flags=re.IGNORECASE | re.DOTALL)
+    return result.strip()
 
 
 def parse_chapter_reply(text: str) -> tuple[str, str, int | None]:
-    """感想本文・REASON（一言理由）・SCORE（1-5）を分離する。"""
+    """感想本文・REASON（一言理由）・SCORE（1-5）を分離し、本文からタグやSCORE/REASON行を完全に除去する。"""
     score: int | None = None
     reason = ""
     trans = str.maketrans("１２３４５", "12345")
     norm = text.translate(trans)
 
-    score_pattern = re.compile(
-        r"(?:^|\n)\s*(?:SCORE|続きを読みたい度|続けたい度|読みたい度|スコア|評価)\s*[:：]\s*([1-5])(?:\s*/\s*5)?\s*(?:\n|$)",
+    # 行単位で走査し、SCORE 行・REASON 行・=response 行をすべて抜き出して本文から除外する
+    score_line_re = re.compile(
+        r"^\s*(?:\*{1,2})?(?:SCORE|続きを読みたい度|続けたい度|読みたい度|スコア|評価)(?:\*{1,2})?\s*[:：]\s*(?:\*{1,2})?([1-5])(?:\*{1,2})?(?:\s*/\s*5)?[\)\s。．.]*$",
         flags=re.IGNORECASE,
     )
-    m = score_pattern.search(norm)
-    if m:
-        score = int(m.group(1))
-        rest = (norm[: m.start()] + norm[m.end() :]).strip()
-    else:
-        m2 = re.search(r"(?:^|\n)\s*([1-5])(?:\s*/\s*5)?\s*$", norm)
-        if m2:
-            score = int(m2.group(1))
-            rest = norm[: m2.start()].strip()
-        else:
-            rest = norm.strip()
-
-    reason_pattern = re.compile(
-        r"(?:^|\n)\s*(?:REASON|理由)\s*[:：]\s*(.+?)(?=\n|$)",
+    score_inline_re = re.compile(
+        r"(?:\*{1,2})?(?:SCORE|続きを読みたい度|続けたい度|読みたい度|スコア|評価)(?:\*{1,2})?\s*[:：]\s*(?:\*{1,2})?([1-5])(?:\*{1,2})?(?:\s*/\s*5)?\)?",
         flags=re.IGNORECASE,
     )
-    mr = reason_pattern.search(rest)
-    if mr:
-        reason = mr.group(1).strip()
-        comment = (rest[: mr.start()] + rest[mr.end() :]).strip()
-    else:
-        comment = rest.strip()
+    reason_line_re = re.compile(
+        r"^\s*(?:\*{1,2})?(?:REASON|理由)(?:\*{1,2})?\s*[:：]\s*(?:\*{1,2})?(.+?)(?:\*{1,2})?\s*$",
+        flags=re.IGNORECASE,
+    )
+    reason_inline_re = re.compile(
+        r"(?:\*{1,2})?(?:REASON|理由)(?:\*{1,2})?\s*[:：]\s*(.+)$",
+        flags=re.IGNORECASE,
+    )
+    response_junk_re = re.compile(r"^\s*=?\s*response\s*[:：]?\s*$", flags=re.IGNORECASE)
 
+    kept_lines: list[str] = []
+    for raw_line in norm.splitlines():
+        line = raw_line.strip()
+        if not line or response_junk_re.match(line):
+            continue
+
+        ms = score_line_re.match(line)
+        if ms:
+            if score is None:
+                score = int(ms.group(1))
+            continue
+
+        mr = reason_line_re.match(line)
+        if mr:
+            if not reason:
+                reason = re.sub(r"\*{1,2}", "", mr.group(1)).strip()
+            continue
+
+        # 同一行に SCORE / REASON が混在している場合もクリーンに抜く
+        cleaned_line = line
+        m_si = score_inline_re.search(cleaned_line)
+        if m_si:
+            if score is None:
+                score = int(m_si.group(1))
+            cleaned_line = (cleaned_line[: m_si.start()] + cleaned_line[m_si.end() :]).strip()
+
+        m_ri = reason_inline_re.search(cleaned_line)
+        if m_ri:
+            if not reason:
+                reason = re.sub(r"\*{1,2}", "", m_ri.group(1)).strip()
+            cleaned_line = cleaned_line[: m_ri.start()].strip()
+
+        if cleaned_line:
+            kept_lines.append(cleaned_line)
+
+    # まだ score が取れておらず、最終行が単独の 1〜5 なら拾う
+    if score is None and kept_lines:
+        m_last = re.match(r"^([1-5])(?:\s*/\s*5)?\)?$", kept_lines[-1])
+        if m_last:
+            score = int(m_last.group(1))
+            kept_lines.pop()
+
+    comment = "\n".join(kept_lines).strip()
     comment = re.sub(r"^\s*感想\s*[:：]\s*", "", comment).strip()
+    # REASON に重複した **REASON**: 等が残っていたら削る
+    reason = re.sub(r"\s*\*?\*?REASON\*?\*?\s*[:：].*$", "", reason, flags=re.IGNORECASE).strip()
     return comment, reason, score
 
 
@@ -236,7 +279,7 @@ def ask_score_fallback(
         {
             "role": "user",
             "content": (
-                f"あなたは『星を継ぐもの』の{ch_label}を読んで次の感想を述べました。\n"
+                f"あなたは『星を継ぐもの』の{ch_label}を読んで飲み会で次の本音を言いました。\n"
                 f"「{comment}」\n\n"
                 f"{SCORE_SCALE}\n"
                 f"{prev_score_note}"
@@ -289,12 +332,12 @@ def build_history_context(
 
     parts: list[str] = []
     if older:
-        parts.append("【それ以前の章の感想（1行メモ）】")
+        parts.append("【それ以前の章のあなたの発言（1行メモ）】")
         for ch_label, cm, sc in older:
             sc_str = f"{sc}/5" if sc is not None else "-/5"
             parts.append(f"- {ch_label}（読みたい度 {sc_str}）: {make_one_liner(cm)}")
     if recent:
-        parts.append("【直近の章のあなたの感想】")
+        parts.append("【直近の章のあなたの発言】")
         for ch_label, cm, sc in recent:
             sc_str = f"{sc}/5" if sc is not None else "-/5"
             parts.append(f"- {ch_label}（読みたい度 {sc_str}）: 「{cm}」")
@@ -308,7 +351,7 @@ def generate_text(
     format_instruction: str,
     user_content: str,
     max_new_tokens: int = 768,
-    temperature: float = 0.6,
+    temperature: float = 0.65,
 ) -> str:
     messages = [
         {"role": "system", "content": build_system_prompt(persona, format_instruction)},
@@ -376,10 +419,11 @@ def render_markdown(
 ) -> str:
     fb_total, fb_per_persona = count_fallbacks(chapters_done)
     md: list[str] = [
-        "# 架空の読者会（全章版）：『星を継ぐもの』（J・P・ホーガン）",
+        "# 架空の読者会あとの飲み会（全章版・v3）：『星を継ぐもの』（J・P・ホーガン）",
         "",
         f"- **使用モデル**: `{MODEL_ID}`（4-bit NF4 / `transformers` + `bitsandbytes`）",
         f"- **収録章数**: {len(chapters_done)} / {total_chapters} 章",
+        "- **形式**: 読書会あとの飲み会で本音をぶっちゃける掛け合い（章ごとに発言順をローテーション）",
         f"- **採点基準**: {SCORE_SCALE}",
         f"- **フォールバック補完回数**: {fb_total} 回（`*` 付きスコアがフォールバック由来）",
         "- **参加者**:",
@@ -392,15 +436,18 @@ def render_markdown(
         ch_label = format_chapter_label(rec["chapter"])
         ex_s, ex_e = rec["excerpt_lines"]
         trunc_note = "（3000字で段落カット）" if rec.get("excerpt_truncated") else ""
+        order_ids = rec.get("order") or [p.id for p in PERSONAS]
+        order_names = " → ".join(PERSONA_BY_ID[pid].short_name for pid in order_ids)
         md.extend([
             "",
-            f"## {ch_label}",
+            f"## {ch_label}（発言順: {order_names}）",
             "",
             f"> **あらすじ**（抜粋参照: L{ex_s}–L{ex_e} / {rec['excerpt_chars']}字{trunc_note}）: {rec['summary']}",
             "",
         ])
-        for p in PERSONAS:
-            resp = rec["responses"][p.id]
+        for pid in order_ids:
+            p = PERSONA_BY_ID[pid]
+            resp = rec["responses"][pid]
             sc = resp["score"]
             fb = resp.get("fallback", False)
             reason = resp.get("reason", "")
@@ -415,7 +462,7 @@ def render_markdown(
             md.append("")
 
     if final_done is not None:
-        md.extend(["## 全体を通した感想・一番印象に残った章", ""])
+        md.extend(["## 飲み会の締め：全体の感想・ダンチェッカー評・好き嫌い", ""])
         for p in PERSONAS:
             md.append(f"### {p.name}")
             md.append("")
@@ -454,14 +501,14 @@ def render_markdown(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="HumanLM 全章版・架空の読者会")
+    parser = argparse.ArgumentParser(description="HumanLM 全章版・架空の読者会あとの飲み会")
     parser.add_argument("--book", type=Path, required=True, help="青空文庫形式の本文テキストファイル")
     parser.add_argument("--chapters", type=Path, default=DEFAULT_CHAPTERS_PATH)
     parser.add_argument("--state", type=Path, default=DEFAULT_STATE_PATH)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_PATH)
     parser.add_argument("--limit", type=int, default=None, help="先頭N章のみ実行（試運転用）")
     parser.add_argument("--max-tokens", type=int, default=768)
-    parser.add_argument("--temp", type=float, default=0.6)
+    parser.add_argument("--temp", type=float, default=0.65)
     args = parser.parse_args()
 
     chapter_specs = [
@@ -513,7 +560,7 @@ def main() -> None:
 
     chapter_format = (
         "<response>\n"
-        "<2〜4文の率直な感想を自然な日本語で書く>\n"
+        "<飲み会の席での本音のひと言（1〜5文、行儀のいい感想文は禁止）>\n"
         "REASON: <スコアをつけた一言の理由>\n"
         "SCORE: N（N は 1〜5 の整数1文字のみ）\n"
         "</response>"
@@ -527,14 +574,19 @@ def main() -> None:
         ex_s, ex_e = spec["excerpt"]
         excerpt_text, truncated = extract_excerpt(book_lines, ex_s, ex_e)
 
+        # 章ごとに発言順を回す（ケンジ→ミオ→ユカ、ミオ→ユカ→ケンジ、ユカ→ケンジ→ミオ…）
+        order = [PERSONAS[(idx + k) % len(PERSONAS)] for k in range(len(PERSONAS))]
+        order_names = " -> ".join(p.short_name for p in order)
         print(
             f"\n=== [{idx + 1}/{target_count}] {ch_label} "
-            f"(L{ex_s}-L{ex_e}, {len(excerpt_text)} chars, truncated={truncated}) ===",
+            f"(L{ex_s}-L{ex_e}, {len(excerpt_text)} chars, order={order_names}) ===",
             flush=True,
         )
 
         chapter_responses: dict[str, dict] = {}
-        for p in PERSONAS:
+        table_utterances: list[tuple[str, str]] = []
+
+        for p in order:
             hist_block = build_history_context(history[p.id], recent_k=3)
             prev_score_note = ""
             if history[p.id]:
@@ -545,19 +597,33 @@ def main() -> None:
                         "前の章より上がった／下がったなら、その気持ちを数字に素直に反映してください。\n"
                     )
 
+            banter_block = ""
+            if table_utterances:
+                lines_str = "\n".join(
+                    f"- {speaker}: 「{utt}」" for speaker, utt in table_utterances
+                )
+                banter_block = (
+                    "【この章について、さっき飲み会で出た他の参加者の発言】\n"
+                    f"{lines_str}\n"
+                    "※前の人の名前（ケンジさん／ミオちゃん／ユカちゃん等）を出して直接反応してください"
+                    "（ツッコミ・反論・同意など）。前の人の言い回しをそのまま繰り返さず、自分の言葉と視点で返してください。\n\n"
+                )
+
             user_prompt = (
-                f"読書会で J・P・ホーガン『星を継ぐもの』を最初から順に読んでいます。\n"
+                "今は J・P・ホーガン『星を継ぐもの』の読書会のあとの飲み会です。"
+                "行儀のいい感想文はやめて、酒の席のぶっちゃけトークで話してください。\n"
                 f"{hist_block}"
-                f"今回読むのは「{ch_label}」です。\n\n"
+                f"今話題にしているのは「{ch_label}」です。\n\n"
                 f"【{ch_label}のあらすじ】\n{spec['summary']}\n\n"
                 f"【{ch_label}の抜粋】\n{excerpt_text}\n\n"
+                f"{banter_block}"
                 f"{SCORE_SCALE}\n"
                 f"{p.scoring_guide}\n"
                 f"{prev_score_note}"
-                "この章を読んだ率直な感想（2〜4文）を書き、その直後に必ず\n"
+                "飲み会での本音トーク（1〜5文）を書き、その直後に必ず\n"
                 "REASON: <一言の理由>\n"
                 "SCORE: N（N は 1〜5 の整数）\n"
-                "の2行を付けてください。"
+                "の2行を付けてください（マークダウンの太字などは付けない）。"
             )
             raw_reply = generate_text(
                 model,
@@ -584,6 +650,7 @@ def main() -> None:
                 "score": score,
                 "fallback": used_fallback,
             }
+            table_utterances.append((p.short_name, comment))
             history[p.id].append((ch_label, comment, score))
             mark = "*" if used_fallback else ""
             print(
@@ -600,6 +667,7 @@ def main() -> None:
             "excerpt_chars": len(excerpt_text),
             "excerpt_truncated": truncated,
             "summary": spec["summary"],
+            "order": [p.id for p in order],
             "responses": chapter_responses,
         }
         append_state(args.state, record)
@@ -611,11 +679,13 @@ def main() -> None:
         )
 
     if need_final:
-        print("\n=== 全体を通した感想・一番印象に残った章 ===", flush=True)
+        print("\n=== 飲み会の締め：全体の感想・ダンチェッカー評・好き嫌い ===", flush=True)
         final_format = (
             "<response>\n"
-            "全体の感想: <3〜5文で全26章を読み終えた率直な感想（どこで引き込まれ、どこで脱落しかけたか含む）>\n"
-            "一番印象に残った章: <章名とその理由を1〜2文で>\n"
+            "全体の感想: <飲み会の締めとして全26章を振り返る本音（2〜4文）>\n"
+            "一番印象に残った章: <章名と理由（1〜2文）>\n"
+            "ダンチェッカーのこと、正直どう思った？: <本音で1〜3文>\n"
+            "好きな登場人物・苦手な登場人物: <それぞれ名前と一言理由>\n"
             "</response>"
         )
         final_responses: dict[str, str] = {}
@@ -627,11 +697,15 @@ def main() -> None:
                     f"- {ch_label}（読みたい度 {sc_str}）: {make_one_liner(cm, limit=50)}"
                 )
             user_prompt = (
-                "『星を継ぐもの』をプロローグからエピローグまで全26章読み終えました。\n"
-                "【全章を通じたあなたの感想と読みたい度の推移】\n"
+                "『星を継ぐもの』をプロローグからエピローグまで全26章語り終えた、飲み会の締めです。\n"
+                "【全章を通じたあなたの発言と読みたい度の推移】\n"
                 + "\n".join(hist_lines)
                 + "\n\n"
-                "全体を通した感想と、一番印象に残った章（章名と理由）を指定フォーマットで答えてください。"
+                "飲み会の締めとして、以下の4点をあなたのキャラ全開の本音で答えてください。\n"
+                "1. 全体の感想\n"
+                "2. 一番印象に残った章\n"
+                "3. ダンチェッカーのこと、正直どう思った？\n"
+                "4. 好きな登場人物・苦手な登場人物"
             )
             reply = generate_text(
                 model,
@@ -643,7 +717,7 @@ def main() -> None:
                 temperature=args.temp,
             )
             final_responses[p.id] = reply
-            print(f"[{p.short_name}] {reply}", flush=True)
+            print(f"[{p.short_name}]\n{reply}\n", flush=True)
 
         final_done = {"type": "final", "responses": final_responses}
         append_state(args.state, final_done)
