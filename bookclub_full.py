@@ -18,13 +18,10 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 MODEL_ID = "snap-stanford/humanlm-opinion"
-DEFAULT_BOOK_PATH = Path(
-    "/home/onoue/src/bookscan-epub/work/epub/hoshi-wo-tsugu-mono/"
-    "星を継ぐもの - ジェイムズ・P・ホーガン.txt"
-)
-DEFAULT_CHAPTERS_PATH = Path("/home/onoue/src/humanlm-opinion/hoshi_chapters.jsonl")
-DEFAULT_STATE_PATH = Path("/home/onoue/src/humanlm-opinion/bookclub_full_state.jsonl")
-DEFAULT_OUTPUT_PATH = Path("/home/onoue/src/humanlm-opinion/bookclub_hoshi_full.md")
+SCRIPT_DIR = Path(__file__).resolve().parent
+DEFAULT_CHAPTERS_PATH = SCRIPT_DIR / "hoshi_chapters.jsonl"
+DEFAULT_STATE_PATH = SCRIPT_DIR / "bookclub_full_state.jsonl"
+DEFAULT_OUTPUT_PATH = SCRIPT_DIR / "bookclub_hoshi_full.md"
 MAX_EXCERPT_CHARS = 3000
 
 SCORE_SCALE = (
@@ -457,9 +454,9 @@ def render_markdown(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="HumanLM 全章版・架空の読者会（星を継ぐもの）")
+    parser = argparse.ArgumentParser(description="HumanLM 全章版・架空の読者会")
+    parser.add_argument("--book", type=Path, required=True, help="青空文庫形式の本文テキストファイル")
     parser.add_argument("--chapters", type=Path, default=DEFAULT_CHAPTERS_PATH)
-    parser.add_argument("--book", type=Path, default=DEFAULT_BOOK_PATH)
     parser.add_argument("--state", type=Path, default=DEFAULT_STATE_PATH)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_PATH)
     parser.add_argument("--limit", type=int, default=None, help="先頭N章のみ実行（試運転用）")

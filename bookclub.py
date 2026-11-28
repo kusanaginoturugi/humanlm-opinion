@@ -17,11 +17,8 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 MODEL_ID = "snap-stanford/humanlm-opinion"
-DEFAULT_BOOK_PATH = Path(
-    "/home/onoue/src/bookscan-epub/work/epub/hoshi-wo-tsugu-mono/"
-    "星を継ぐもの - ジェイムズ・P・ホーガン.txt"
-)
-DEFAULT_OUTPUT_PATH = Path("/home/onoue/src/humanlm-opinion/bookclub_hoshi.md")
+SCRIPT_DIR = Path(__file__).resolve().parent
+DEFAULT_OUTPUT_PATH = SCRIPT_DIR / "bookclub_hoshi.md"
 
 
 @dataclass(frozen=True)
@@ -212,8 +209,8 @@ def generate_comment(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="HumanLM 架空の読者会（星を継ぐもの）")
-    parser.add_argument("--book", type=Path, default=DEFAULT_BOOK_PATH)
+    parser = argparse.ArgumentParser(description="HumanLM 架空の読者会（3場面版）")
+    parser.add_argument("--book", type=Path, required=True, help="青空文庫形式の本文テキストファイル")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_PATH)
     parser.add_argument("--max-tokens", type=int, default=1024)
     parser.add_argument("--temp", type=float, default=0.6)
